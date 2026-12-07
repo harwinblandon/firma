@@ -108,6 +108,11 @@ body:not(.leyendo) .pie *{pointer-events:none}
 .portada h1{font:italic 500 clamp(30px,8.6vw,36px)/1.15 var(--display);font-variation-settings:"opsz" 48;text-wrap:balance}
 .portada p{margin-top:16px;color:var(--suave);font-style:italic}
 
+/* Lugar de la boda */
+.lugar{margin-top:32px;padding-top:18px;border-top:1px solid var(--linea)}
+.lugar b{display:block;font:500 17px/1.35 var(--display);font-variation-settings:"opsz" 14;text-wrap:balance}
+.lugar span{display:block;font:italic 400 16px/1.4 var(--serif);color:var(--suave);margin-top:4px}
+
 /* ---------- Gracias ---------- */
 .gracias h1{font:italic 500 clamp(30px,8.6vw,36px)/1.15 var(--display);font-variation-settings:"opsz" 48;margin-bottom:.55em;text-wrap:balance}
 .palabras{margin-top:30px;padding-top:22px;border-top:1px solid var(--linea)}
@@ -156,8 +161,12 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <section class="page toca" id="p1">
   <div class="cuerpo">
     <p class="fecha">16 de enero de 2027</p>
-    <h2 class="grande">Delante de Dios sellaremos nuestro pacto de amor.</h2>
+    <h2 class="grande">Ese día nos casamos, y delante de Dios sellaremos nuestro pacto de amor.</h2>
     <p>Un pacto que no es solo de dos: Él estará en el centro, sosteniéndonos con su amor.</p>
+    <div class="lugar">
+      <b>Iglesia de Dios Ministerial de Jesucristo Internacional</b>
+      <span>Sede Norte · Armenia, Quindío</span>
+    </div>
   </div>
 </section>
 
@@ -378,15 +387,16 @@ if (qs.has("generar")) {
 
   /* Calendario: día completo, 16 de enero de 2027 */
   const evento = "Matrimonio de " + CONFIG.novios + " · somos sus testigos";
-  const detalle = "Delante de Dios y en su iglesia. Los detalles llegarán pronto.";
+  const detalle = "Delante de Dios sellaremos nuestro pacto de amor. Los detalles llegarán pronto.";
+  const lugar = "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío";
   $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evento) +
-    "&dates=20270116/20270117&details=" + encodeURIComponent(detalle);
+    "&dates=20270116/20270117&details=" + encodeURIComponent(detalle) + "&location=" + encodeURIComponent(lugar);
   $("ics").onclick = e => {
     e.preventDefault();
     const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HE//Testigos//ES","BEGIN:VEVENT",
       "UID:testigos-he-20270116@redhb.com","DTSTAMP:20261207T000000Z",
       "DTSTART;VALUE=DATE:20270116","DTEND;VALUE=DATE:20270117",
-      "SUMMARY:" + evento, "DESCRIPTION:" + detalle, "END:VEVENT","END:VCALENDAR"].join("\r\n");
+      "SUMMARY:" + evento, "DESCRIPTION:" + detalle, "LOCATION:" + lugar.replace(/,/g, "\\,"), "END:VEVENT","END:VCALENDAR"].join("\r\n");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
     a.download = "testigos-16-enero-2027.ics"; a.click();
