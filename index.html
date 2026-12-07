@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Una carta para ustedes</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tenemos algo importante que pedirles.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Una carta para ustedes">
+<meta property="og:description" content="Tenemos algo importante que pedirles.">
+<meta property="og:image" content="https://firma.redhb.com/invitacion.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e9e2d7">
+<link rel="icon" href="logo/monograma-negro.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   "La primera firma" · invitación a los testigos (boda por la iglesia)
+   ========================================================= */
+:root{
+  --mesa:#e9e2d7;          /* fondo: lino cálido */
+  --sobre:#f4eee4;
+  --solapa:#ece4d6;
+  --papel:#fffdf9;
+  --tinta:#1c1a18;
+  --suave:#6f685f;
+  --linea:#d9d0c2;
+  --firma:#1d1d24;
+  --serif:"Newsreader", Georgia, serif;
+  --display:"Bodoni Moda", "Didot", serif;
+  --ui:"Instrument Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  min-height:100svh;background:var(--mesa);color:var(--tinta);
+  font:400 17px/1.6 var(--serif);font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(120,100,70,.05) 1px, transparent 1px);
+  background-size:3px 3px;
+}
+p,h1,h2{text-wrap:pretty}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+
+/* Páginas: una a la vez, se pasa tocando */
+.page{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 18px calc(28px + env(safe-area-inset-bottom))}
+.page:not(.on){display:none}
+.page.on > *{animation:llega .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes llega{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+  font:500 15px/1 var(--ui);letter-spacing:.01em;
+  background:var(--tinta);color:#fbf8f3;border-radius:999px;padding:15px 24px;min-height:48px;
+  transition:opacity .25s, transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.28;cursor:default}
+.btn .flecha{font-family:var(--serif);font-size:18px;line-height:0}
+.link{font:400 14px/1.4 var(--ui);color:var(--suave);text-decoration:underline;text-underline-offset:4px;
+  text-decoration-color:var(--linea);padding:10px 4px}
+.link:hover{color:var(--tinta)}
+
+/* Brillo metalizado del monograma */
+.foil{position:relative;display:block}
+.foil > img{width:100%;display:block}
+.foil > i{display:none}
+@supports ((mask-image:url(x.svg)) or (-webkit-mask-image:url(x.svg))){
+  .foil.on > img{opacity:0}
+  .foil.on > i{display:block;position:absolute;inset:0;
+    -webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;
+    background:var(--metal);background-size:260% 260%;
+    background-position:calc(var(--fx,.5) * 100%) calc(var(--fy,.5) * 100%)}
+}
+:root{--metal:linear-gradient(115deg,#141312 0%,#141312 42%,#36322e 46%,#857e75 49%,#d6cfc4 50%,#857e75 51%,#36322e 54%,#141312 58%,#141312 100%)}
+
+/* ---------- 1 · El sobre ---------- */
+.mesa{width:100%;max-width:380px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.sobre{position:relative;width:100%;aspect-ratio:1.48;background:var(--sobre);border-radius:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 40px -18px rgba(60,45,25,.35), 0 2px 6px rgba(60,45,25,.08);
+  cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.sobre::before{ /* pliegues inferiores */
+  content:"";position:absolute;inset:0;border-radius:3px;
+  background:
+    linear-gradient(to top right, transparent calc(50% - .5px), rgba(120,100,70,.13) 50%, transparent calc(50% + .5px)) left bottom/50% 62% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - .5px), rgba(120,100,70,.13) 50%, transparent calc(50% + .5px)) right bottom/50% 62% no-repeat}
+.solapa{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:top;
+  transition:transform .8s cubic-bezier(.5,0,.2,1), opacity .3s .5s}
+.solapa::before{content:"";position:absolute;inset:0;background:var(--solapa);
+  clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 2px 2px rgba(60,45,25,.12))}
+.sello{position:absolute;left:50%;top:60%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;
+  background:var(--papel);display:grid;place-items:center;
+  box-shadow:0 0 0 1px var(--linea), 0 0 0 5px var(--papel), 0 0 0 6px var(--linea), 0 6px 14px -6px rgba(60,45,25,.4);
+  transition:opacity .3s}
+.sello .foil{width:46px}
+.para{position:absolute;left:9%;bottom:11%;right:9%}
+.para small{display:block;font:500 11px/1 var(--ui);letter-spacing:.06em;color:var(--suave);margin-bottom:6px}
+.para b{font:italic 500 clamp(21px,6.6vw,27px)/1.1 var(--display);font-variation-settings:"opsz" 30}
+.sobre.abierto .solapa{transform:rotateX(178deg);opacity:0}
+.sobre.abierto .sello{opacity:0}
+.mesa p{font-style:italic;color:var(--suave);text-align:center;max-width:30ch}
+
+/* ---------- Hoja (carta, firma, gracias) ---------- */
+.hoja{width:100%;max-width:440px;background:var(--papel);border-radius:2px;
+  padding:34px 28px 32px;
+  box-shadow:0 22px 50px -26px rgba(60,45,25,.4), 0 2px 5px rgba(60,45,25,.06)}
+@media (max-width:360px){.hoja{padding:28px 20px 26px}}
+.membrete{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:18px;margin-bottom:26px;border-bottom:1px solid var(--linea)}
+.membrete .foil{width:42px}
+.membrete span{font:500 11px/1.3 var(--ui);letter-spacing:.06em;color:var(--suave);text-align:right}
+
+.carta p{margin-bottom:1em}
+.carta .saludo{font:italic 500 22px/1.3 var(--display);font-variation-settings:"opsz" 24;margin-bottom:.9em}
+.carta .tuyo{position:relative;margin:1.4em 0 1.5em;padding-left:18px;font-style:italic}
+.carta .tuyo::before{content:"";position:absolute;left:0;top:.35em;bottom:.35em;width:1px;background:var(--tinta)}
+.carta .tuyo p{margin-bottom:.7em}
+.carta .tuyo p:last-child{margin-bottom:0}
+.pregunta{font:italic 500 clamp(25px,7.4vw,30px)/1.18 var(--display);font-variation-settings:"opsz" 40;
+  margin:1.3em 0 .2em;text-wrap:balance}
+.despedida{margin-top:1.8em;color:var(--suave);font-style:italic;margin-bottom:.2em!important}
+.firmados{font:italic 500 21px/1.2 var(--display);font-variation-settings:"opsz" 24}
+.acciones{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:30px}
+
+/* ---------- 2 · Firma ---------- */
+.intro small{display:block;font-style:italic;color:var(--suave);font-size:17px}
+.intro h2{font:italic 500 clamp(24px,7vw,28px)/1.2 var(--display);font-variation-settings:"opsz" 36;text-wrap:balance;margin-top:2px}
+.actas{margin-top:26px;display:flex;flex-direction:column;gap:14px}
+.acta{border:1px solid var(--linea);border-radius:2px;padding:14px 14px 12px;position:relative;background:
+  repeating-linear-gradient(0deg, transparent 0 27px, rgba(120,100,70,.035) 27px 28px)}
+.acta .rotulo{display:flex;justify-content:space-between;font:500 10.5px/1 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.lienzo{position:relative;margin-top:4px}
+.lienzo canvas{display:block;width:100%;aspect-ratio:1000/430;touch-action:none}
+.firmar .lienzo canvas{cursor:crosshair}
+.lienzo .x{position:absolute;left:2px;bottom:12px;font:400 20px/1 var(--serif);color:var(--suave);pointer-events:none}
+.lienzo .guia{position:absolute;left:0;right:0;bottom:10px;height:1px;background:var(--tinta);pointer-events:none}
+.lienzo .aqui{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font:italic 400 16px/1 var(--serif);
+  color:#b4aa9b;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.lienzo.firmado .aqui{opacity:0}
+.pie{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px}
+.pie b{font:500 16px/1.2 var(--display);font-variation-settings:"opsz" 14}
+.pie span{font:500 11px/1 var(--ui);letter-spacing:.05em;color:var(--suave);white-space:nowrap}
+.borrar{font:500 13px/1 var(--ui);color:var(--suave);padding:10px 0 0}
+.borrar:disabled{opacity:.3}
+.nota{font:400 13px/1.5 var(--ui);color:var(--suave);margin-top:14px}
+
+/* ---------- 3 · Gracias ---------- */
+.gracias{text-align:left}
+.gracias > p + p{margin-top:.8em}
+.gracias h1{font:italic 500 clamp(30px,9vw,38px)/1.1 var(--display);font-variation-settings:"opsz" 48;margin-bottom:.5em}
+.gracias .actas{margin:22px 0 26px}
+.gracias .acta{background:none}
+.logo{width:min(220px,62%);margin:30px auto 6px}
+.cal{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
+.cal a{font:500 14px/1.4 var(--ui);color:var(--tinta);text-underline-offset:4px;text-decoration-color:var(--linea)}
+.volver{display:block;margin:26px auto 0;text-align:center}
+.status{font:400 13px/1.5 var(--ui);color:#8a4a3a;margin-top:12px}
+
+/* ---------- Generador ---------- */
+.gen label{display:block;font:500 12px/1 var(--ui);letter-spacing:.05em;color:var(--suave);margin:18px 0 7px}
+.gen input,.gen textarea,.gen select{width:100%;font:400 16px/1.5 var(--serif);color:var(--tinta);background:#fff;
+  border:1px solid var(--linea);border-radius:3px;padding:10px 12px}
+.gen textarea{min-height:170px;resize:vertical}
+.gen h2{font:italic 500 26px/1.2 var(--display);font-variation-settings:"opsz" 30}
+.gen .ayuda{font:400 13px/1.5 var(--ui);color:var(--suave);margin-top:6px}
+.gen .salida{margin-top:22px;padding-top:18px;border-top:1px solid var(--linea)}
+.gen .salida code{display:block;word-break:break-all;font:400 12px/1.5 ui-monospace,monospace;color:var(--suave);margin-bottom:14px}
+.gen .fila{display:flex;flex-wrap:wrap;gap:10px}
+.btn.claro{background:none;color:var(--tinta);box-shadow:0 0 0 1px var(--tinta) inset}
+
+@media (prefers-reduced-motion:reduce){
+  .page.on > *{animation:none}
+  .solapa{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 · Sobre -->
+<section class="page" id="p-sobre">
+  <div class="mesa">
+    <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir la carta">
+      <div class="solapa"></div>
+      <div class="sello"><span id="sello"></span></div>
+      <div class="para"><small>Para</small><b id="sobreNombre">ti</b></div>
+    </div>
+    <p id="sobreTexto">Tenemos algo importante que pedirte, y queríamos hacerlo así.</p>
+    <button class="btn" id="abrir">Abrir la carta</button>
+  </div>
+</section>
+
+<!-- 2 · Carta -->
+<section class="page" id="p-carta">
+  <article class="hoja carta">
+    <header class="membrete"><span class="mono-chico"></span><span id="paraLinea">Para ti</span></header>
+    <p class="saludo" id="saludo">Hola:</p>
+    <p>El <b>16 de enero de 2027</b>, delante de Dios y en su iglesia, nos vamos a decir que sí para toda la vida.</p>
+    <p id="c2"></p>
+    <p id="c3"></p>
+    <div class="tuyo" id="mensaje" hidden></div>
+    <p id="c4"></p>
+    <p class="pregunta" id="pregunta"></p>
+    <p class="despedida">Con todo nuestro cariño,</p>
+    <p class="firmados">Harwin &amp; Estefania</p>
+    <div class="acciones">
+      <button class="btn" id="aFirmar">Responder <span class="flecha">→</span></button>
+    </div>
+  </article>
+</section>
+
+<!-- 3 · Firma -->
+<section class="page" id="p-firma">
+  <div class="hoja">
+    <div class="intro">
+      <small id="fSmall"></small>
+      <h2 id="fTitulo"></h2>
+    </div>
+    <div class="actas firmar" id="actasFirma"></div>
+    <div class="acciones">
+      <button class="btn" id="acepto" disabled></button>
+      <button class="link" id="hablar"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · Gracias -->
+<section class="page" id="p-gracias">
+  <div class="hoja gracias">
+    <h1 id="gTitulo">Gracias.</h1>
+    <p id="gTexto"></p>
+    <div class="actas" id="actasGracias"></div>
+    <p id="gDetalles"></p>
+    <div class="cal">
+      <a id="gcal" target="_blank" rel="noopener">Guardar en Google Calendar</a>
+      <a id="ics" href="#">Guardar en el calendario del celular</a>
+    </div>
+    <div class="logo" id="logoFinal"></div>
+    <p class="status" id="gStatus" hidden></p>
+    <button class="link volver" data-releer>Volver a leer la carta</button>
+  </div>
+</section>
+
+<!-- 5 · Prefiere hablarlo -->
+<section class="page" id="p-hablar">
+  <div class="hoja gracias">
+    <h1>Claro que sí.</h1>
+    <p id="h1"></p>
+    <p id="h2"></p>
+    <p class="firmados" style="margin-top:1.4em">Harwin &amp; Estefania</p>
+    <div class="logo" id="logoHablar"></div>
+    <button class="link volver" data-releer>Volver a leer la carta</button>
+  </div>
+</section>
+
+<!-- Visor de firma (para el enlace del correo) -->
+<section class="page" id="p-ver">
+  <div class="hoja gracias">
+    <p class="nota" style="margin-top:0" id="vFecha"></p>
+    <h1 id="vTitulo" style="font-size:clamp(26px,8vw,32px)"></h1>
+    <div class="actas" id="actasVer"></div>
+    <div class="logo" id="logoVer"></div>
+  </div>
+</section>
+
+<!-- Generador de enlaces: ?generar -->
+<section class="page" id="p-gen">
+  <div class="hoja gen">
+    <h2>Carta para los testigos</h2>
+    <p class="ayuda">El mensaje viaja dentro del enlace: no queda guardado en ningún sitio público.</p>
+    <label for="gN">Nombres de la pareja, como los llaman ustedes</label>
+    <input id="gN" placeholder="Ej.: Andrés y Camila">
+    <p class="ayuda">Escríbanlos con «y» en medio: cada uno tendrá su propia línea para firmar.</p>
+    <label for="gM">Mensaje personal (por qué los eligieron)</label>
+    <textarea id="gM" placeholder="Desde que…"></textarea>
+    <p class="ayuda">Deja una línea en blanco para separar párrafos.</p>
+    <div class="acciones"><button class="btn" id="gCrear">Crear enlace</button></div>
+    <div class="salida" id="gSalida" hidden>
+      <code id="gLink"></code>
+      <div class="fila">
+        <a class="btn" id="gWa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button class="btn claro" id="gCopiar">Copiar enlace</button>
+        <a class="btn claro" id="gProbar" target="_blank" rel="noopener">Ver</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN
+   ========================================================= */
+const CONFIG = {
+  novios: "Harwin & Estefania",
+  web3formsKey: "df182ac7-4ce0-4682-93ce-2ff237538bc6",
+  monograma: "logo/monograma-negro.svg",
+  logo: "logo/logo-negro.svg"
+};
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const b64d = s => JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+const nb = s => s.replace(/ (\S{1,3}) /g, " $1 ");   // evita palabras cortas sueltas al final de renglón
+const txt = (id, s) => { $(id).textContent = nb(s); };
+const foil = (src, alt) => `<span class="foil on" style="--m:url('${esc(src)}')"><img src="${esc(src)}" alt="${esc(alt)}"><i></i></span>`;
+const separar = s => s.split(/\s+(?:y|e|&)\s+/i).map(x => x.trim()).filter(Boolean);
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(_) { return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} }
+};
+function show(id){
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
+  scrollTo(0, 0);
+}
+
+/* =========================================================
+   FIRMA: dibujo con grosor de pluma y codificación compacta
+   ========================================================= */
+const W = 1000, H = 430;
+const mid = (a, b) => [(a[0]+b[0])/2, (a[1]+b[1])/2];
+const dist = (a, b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+
+function drawSig(ctx, strokes, limit = Infinity){
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = ctx.strokeStyle = "#1d1d24";
+  ctx.lineCap = ctx.lineJoin = "round";
+  let n = 0;
+  for (const s of strokes) {
+    if (n >= limit) break;
+    if (s.length === 1) { ctx.beginPath(); ctx.arc(s[0][0], s[0][1], 3.4, 0, 7); ctx.fill(); n++; continue; }
+    let w = 6;
+    const segs = [[s[0], null, mid(s[0], s[1]), dist(s[0], s[1])]];
+    for (let i = 1; i < s.length - 1; i++) segs.push([mid(s[i-1], s[i]), s[i], mid(s[i], s[i+1]), dist(s[i], s[i+1])]);
+    segs.push([mid(s[s.length-2], s[s.length-1]), null, s[s.length-1], 0]);
+    for (const [a, c, b, d] of segs) {
+      if (n++ >= limit) break;
+      const target = Math.max(2.2, Math.min(7.2, 8.2 - d * .19));   // más fino cuando la mano va rápido
+      w += (target - w) * .35;
+      ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]);
+      c ? ctx.quadraticCurveTo(c[0], c[1], b[0], b[1]) : ctx.lineTo(b[0], b[1]);
+      ctx.stroke();
+    }
+  }
+}
+const countSegs = strokes => strokes.reduce((t, s) => t + (s.length === 1 ? 1 : s.length + 1), 0);
+
+// Enteros zigzag en "varint" base64url (5 bits por carácter). Varias firmas se separan con "."
+const AL = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+function encSig(strokes){
+  let out = "";
+  const put = v => { let z = v >= 0 ? v * 2 : -v * 2 - 1; do { let c = z & 31; z >>>= 5; if (z) c |= 32; out += AL[c]; } while (z); };
+  for (const s of strokes) {
+    put(s.length);
+    let px = 0, py = 0;
+    for (const [x, y] of s) { const X = Math.round(x), Y = Math.round(y); put(X - px); put(Y - py); px = X; py = Y; }
+  }
+  return out;
+}
+function decSig(str){
+  let i = 0;
+  const get = () => { let z = 0, sh = 0, c; do { c = AL.indexOf(str[i++]); if (c < 0) throw 0; z += (c & 31) * 2 ** sh; sh += 5; } while (c & 32); return z % 2 ? -(z + 1) / 2 : z / 2; };
+  const strokes = [];
+  while (i < str.length) {
+    const n = get(), s = []; let x = 0, y = 0;
+    for (let k = 0; k < n; k++) { x += get(); y += get(); s.push([x, y]); }
+    strokes.push(s);
+  }
+  return strokes;
+}
+function replay(canvas, strokes, ms = 1800, delay = 0){
+  const ctx = canvas.getContext("2d"), total = countSegs(strokes);
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return drawSig(ctx, strokes);
+  const t0 = performance.now() + delay;
+  const step = t => { const k = Math.max(0, Math.min(1, (t - t0) / ms)); drawSig(ctx, strokes, Math.ceil(total * k)); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+// Una "línea del acta": rótulo, espacio de firma, nombre debajo
+const acta = (id, nombre, firmar) => `
+  <div class="acta">
+    <div class="rotulo"><span>Testigo</span><span>16 · 01 · 2027</span></div>
+    <div class="lienzo${firmar ? "" : " firmado"}">
+      <canvas id="${id}" width="${W}" height="${H}" aria-label="${firmar ? "Espacio para firmar con el dedo" : "Firma"}"></canvas>
+      <span class="aqui">Firma con tu dedo</span><span class="guia"></span><span class="x">×</span>
+    </div>
+    <div class="pie"><b>${esc(nombre)}</b><span>Firma del testigo</span></div>
+  </div>${firmar ? `<button class="borrar" data-borrar="${id}" disabled>Borrar y volver a firmar</button>` : ""}`;
+
+function mostrarFirmas(contenedor, sigs, nombres, prefijo){
+  $(contenedor).innerHTML = sigs.map((_, i) => acta(prefijo + i, nombres[i] || "")).join("");
+  sigs.forEach((s, i) => { try { replay($(prefijo + i), decSig(s), 1700, i * 1500); } catch(_) {} });
+}
+
+/* ---------- Brillo del monograma ---------- */
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let tx = .5, ty = .5, cx = -.2, cy = .5, lastInput = -1e9, sweepAt = -1e9;
+const clamp = v => Math.max(-.25, Math.min(1.25, v));
+addEventListener("deviceorientation", e => { if (e.gamma == null) return; tx = clamp(.5 - e.gamma / 40); ty = clamp(.5 - (e.beta - 45) / 70); lastInput = performance.now(); });
+addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tx = clamp(1.1 - e.clientX / innerWidth * 1.2); ty = clamp(1 - e.clientY / innerHeight); lastInput = performance.now(); });
+function shine(t){
+  let x, y; const active = t - lastInput < 2500, s = (t - sweepAt) / 1300;
+  if (s >= 0 && s < 1) { const k = s*s*(3-2*s); x = 1.25 - k*1.5; y = .5; cx = x; cy = y; }
+  else if (active) { x = tx; y = ty; }
+  else { const p = (t % 7000) / 7000; x = p < .3 ? 1.25 - (p / .3) * 1.5 : -.25; y = .5; if (p < .02) cx = x; }
+  cx += (x - cx) * .09; cy += (y - cy) * .09;
+  document.documentElement.style.setProperty("--fx", cx.toFixed(4));
+  document.documentElement.style.setProperty("--fy", cy.toFixed(4));
+  requestAnimationFrame(shine);
+}
+if (qs.has("fx")) { tx = cx = +qs.get("fx"); ty = cy = .5; lastInput = 1e12; }
+
+$("sello").innerHTML = foil(CONFIG.monograma, "H&E");
+document.querySelectorAll(".mono-chico").forEach(e => e.innerHTML = foil(CONFIG.monograma, "H&E"));
+["logoFinal", "logoHablar", "logoVer"].forEach(id => $(id).innerHTML = foil(CONFIG.logo, CONFIG.novios + " · 16.01.27"));
+if (!still) requestAnimationFrame(shine);
+
+/* ---------- Envío de la respuesta (Web3Forms) ---------- */
+function enviar(campos){
+  const fd = new FormData();
+  fd.append("access_key", CONFIG.web3formsKey);
+  fd.append("from_name", "Carta a los testigos");
+  Object.entries(campos).forEach(([k, v]) => fd.append(k, String(v)));
+  return fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
+    .then(r => r.json().then(j => j.success === true).catch(() => r.ok))
+    .catch(() => null);   // null = no sabemos (p. ej. red); el correo pudo haber salido
+}
+
+/* =========================================================
+   ARRANQUE
+   ========================================================= */
+const base = location.origin + location.pathname;
+
+if (qs.has("generar")) {
+  /* ---------- Generador ---------- */
+  show("p-gen");
+  let link = "";
+  $("gCrear").onclick = () => {
+    const n = $("gN").value.trim();
+    if (!n) { $("gN").focus(); return; }
+    const g = "os";                       // todos los testigos son parejas
+    link = base + "?i=" + b64e({ n, g, m: $("gM").value.trim() });
+    $("gLink").textContent = link;
+    $("gProbar").href = link;
+    const msg = g === "os"
+      ? n + ", les escribimos algo especial. Ábranlo cuando tengan un momento tranquilo 🤍\n" + link
+      : n + ", te escribimos algo especial. Ábrelo cuando tengas un momento tranquilo 🤍\n" + link;
+    $("gWa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    $("gSalida").hidden = false;
+  };
+  $("gCopiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $("gCopiar").textContent = "¡Copiado!"; setTimeout(() => $("gCopiar").textContent = "Copiar enlace", 1600); } catch(_) {}
+  };
+
+} else if (qs.has("ver")) {
+  /* ---------- Visor de las firmas (enlace que llega al correo) ---------- */
+  show("p-ver");
+  const n = qs.get("n") || "", sigs = qs.get("ver").split(".");
+  const nombres = sigs.length > 1 ? separar(n) : [n];
+  $("vTitulo").textContent = (sigs.length > 1 ? "Las firmas de " : "La firma de ") + (n || "nuestro testigo");
+  if (qs.get("d")) $("vFecha").textContent = "Firmada el " + qs.get("d");
+  mostrarFirmas("actasVer", sigs, nombres, "visor");
+
+} else {
+  /* ---------- La carta ---------- */
+  let D = {};
+  try { if (qs.get("i")) D = b64d(qs.get("i")); } catch(_) {}
+  const nombre = (D.n || "").trim();
+  const g = ["o", "a", "os"].includes(D.g) ? D.g : "os";
+  const P = g === "os";                                  // pareja → plural
+  const T = (uno, dos) => P ? dos : uno;
+  const nombres = P ? (separar(nombre).length > 1 ? separar(nombre).slice(0, 2) : [nombre, ""]) : [nombre];
+  const clave = "testigo-he-" + (qs.get("i") || "x").slice(-24);
+
+  $("sobreNombre").textContent = nombre || T("ti", "ustedes");
+  $("paraLinea").textContent = "Para " + (nombre || T("ti", "ustedes"));
+  txt("sobreTexto", T("Tenemos algo importante que pedirte, y queríamos hacerlo así.", "Tenemos algo importante que pedirles, y queríamos hacerlo así."));
+  $("saludo").textContent = nombre ? ({ o: "Querido ", a: "Querida ", os: "Queridos " })[g] + nombre + ":" : "Hola:";
+  txt("c2", "Ese día, dos testigos estarán a nuestro lado y firmarán junto a nosotros. Para nosotros no serán solo dos firmas en un libro: son un símbolo. Queremos que sean personas que nos muestran con su vida lo que significa un matrimonio en Dios, y un ejemplo del hogar que queremos construir.");
+  txt("c3", T("Y pensamos en ti.", "Y pensamos en ustedes."));
+  txt("c4", T("Por eso queremos pedírtelo con todo el corazón:", "Por eso queremos pedírselo con todo el corazón:"));
+  $("pregunta").textContent = ({ o: "¿Quieres ser nuestro testigo?", a: "¿Quieres ser nuestra testigo?", os: "¿Quieren ser nuestros testigos?" })[g];
+  if (D.m) {
+    $("mensaje").innerHTML = D.m.split(/\n\s*\n/).map(p => "<p>" + esc(nb(p.trim())).replace(/\n/g, "<br>") + "</p>").join("");
+    $("mensaje").hidden = false;
+  }
+  txt("fSmall", T("Si tu respuesta es sí,", "Si su respuesta es sí,"));
+  txt("fTitulo", T("fírmalo aquí, como lo harás ese día.", "fírmenlo aquí, como lo harán ese día."));
+  $("acepto").textContent = T("Acepto ser su testigo", "Aceptamos ser sus testigos");
+  $("hablar").textContent = T("Prefiero hablarlo con ustedes", "Preferimos hablarlo con ustedes");
+  $("gTitulo").textContent = nombre ? "Gracias, " + nombre + "." : "Gracias.";
+  txt("gTexto", T("Estas son las primeras firmas de nuestro matrimonio, y una es la tuya.", "Estas son las primeras firmas de nuestro matrimonio, y son las de ustedes."));
+  txt("gDetalles", T("Te contaremos todos los detalles muy pronto. Por ahora, guarda la fecha: ese día te queremos a nuestro lado.",
+                     "Les contaremos todos los detalles muy pronto. Por ahora, guarden la fecha: ese día los queremos a nuestro lado."));
+  txt("h1", T("Gracias por leernos con tanto cariño. Te buscaremos pronto para conversarlo con calma, sin ninguna prisa.",
+              "Gracias por leernos con tanto cariño. Los buscaremos pronto para conversarlo con calma, sin ninguna prisa."));
+  txt("h2", T("Pase lo que pase, nos alegra mucho tenerte en nuestra vida.", "Pase lo que pase, nos alegra mucho tenerlos en nuestra vida."));
+
+  /* Calendario: día completo, 16 de enero de 2027 */
+  const evento = "Matrimonio de " + CONFIG.novios + " · " + T("soy testigo", "somos testigos");
+  const detalle = "Ese día firmamos como testigos en la iglesia. Los detalles llegarán pronto.";
+  $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evento) +
+    "&dates=20270116/20270117&details=" + encodeURIComponent(detalle);
+  $("ics").onclick = e => {
+    e.preventDefault();
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//HE//Testigos//ES","BEGIN:VEVENT",
+      "UID:testigo-he-20270116@redhb.com","DTSTAMP:20261207T000000Z",
+      "DTSTART;VALUE=DATE:20270116","DTEND;VALUE=DATE:20270117",
+      "SUMMARY:" + evento, "DESCRIPTION:" + detalle, "END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "testigos-16-enero-2027.ics"; a.click();
+  };
+
+  /* Sobre → carta → firma */
+  let abierto = false;
+  async function abrir(){
+    if (abierto) return; abierto = true;
+    try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch(_) {}
+    $("sobre").classList.add("abierto");
+    setTimeout(() => { show("p-carta"); sweepAt = performance.now(); }, still ? 0 : 850);
+  }
+  $("sobre").onclick = abrir;
+  $("sobre").onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } };
+  $("abrir").onclick = abrir;
+  $("aFirmar").onclick = () => show("p-firma");
+  document.querySelectorAll("[data-releer]").forEach(b => b.onclick = () => show("p-carta"));
+
+  /* Lienzos de firma: uno por testigo */
+  $("actasFirma").innerHTML = nombres.map((n, i) => acta("pad" + i, n || (P ? "" : "Tu nombre"), true)).join("");
+  const pads = nombres.map((_, i) => {
+    const cv = $("pad" + i), ctx = cv.getContext("2d"), pad = { cv, ctx, strokes: [], cur: null };
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+    cv.addEventListener("pointerdown", e => {
+      e.preventDefault(); cv.setPointerCapture(e.pointerId);
+      pad.cur = [pt(e)]; pad.strokes.push(pad.cur); drawSig(ctx, pad.strokes); actualizar();
+    });
+    cv.addEventListener("pointermove", e => {
+      if (!pad.cur) return;
+      for (const ev of (e.getCoalescedEvents ? e.getCoalescedEvents() : [e])) { const p = pt(ev); if (dist(p, pad.cur[pad.cur.length - 1]) >= 3.5) pad.cur.push(p); }
+      drawSig(ctx, pad.strokes);
+    });
+    const fin = () => { if (pad.cur) { pad.cur = null; actualizar(); } };
+    cv.addEventListener("pointerup", fin); cv.addEventListener("pointercancel", fin);
+    document.querySelector(`[data-borrar="pad${i}"]`).onclick = () => { pad.strokes = []; drawSig(ctx, pad.strokes); actualizar(); };
+    return pad;
+  });
+  const firmado = p => p.strokes.length > 1 || p.strokes.some(s => s.length > 3);
+  function actualizar(){
+    pads.forEach((p, i) => {
+      p.cv.parentNode.classList.toggle("firmado", p.strokes.length > 0);
+      document.querySelector(`[data-borrar="pad${i}"]`).disabled = !p.strokes.length;
+    });
+    $("acepto").disabled = !pads.every(firmado);
+  }
+
+  /* Respuestas */
+  const quien = nombre || "Alguien sin nombre";
+  const hoy = () => new Date().toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" });
+
+  function pantallaGracias(sigStr, enviado){
+    show("p-gracias");
+    mostrarFirmas("actasGracias", sigStr.split("."), nombres, "replay");
+    if (enviado === false) {
+      $("gStatus").textContent = T("Tu firma quedó aquí, pero no pudo llegarnos. Cuéntanos por WhatsApp que dijiste que sí ♡",
+                                   "Sus firmas quedaron aquí, pero no pudieron llegarnos. Cuéntennos por WhatsApp que dijeron que sí ♡");
+      $("gStatus").hidden = false;
+    }
+  }
+
+  $("acepto").onclick = async () => {
+    const btn = $("acepto"), texto = btn.textContent;
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = "Firmando…";
+    const sigStr = pads.map(p => encSig(p.strokes)).join("."), cuando = hoy();
+    const verLink = base + "?ver=" + sigStr + "&n=" + encodeURIComponent(nombre) + "&d=" + encodeURIComponent(cuando);
+    const req = enviar({
+      subject: "✍️ " + quien + T(" aceptó ser su testigo", " aceptaron ser sus testigos"),
+      Testigo: quien,
+      Respuesta: T("Sí, acepto ser su testigo", "Sí, aceptamos ser sus testigos"),
+      [T("Ver su firma", "Ver sus firmas")]: verLink,
+      Fecha: cuando
+    });
+    const r = await Promise.race([req, new Promise(ok => setTimeout(() => ok("lento"), 2500))]);
+    store.set(clave, { r: "si", sig: sigStr, ok: r !== false });
+    btn.textContent = texto;
+    pantallaGracias(sigStr, r === false ? false : true);
+  };
+
+  $("hablar").onclick = () => {
+    enviar({ subject: "💬 " + quien + T(" prefiere", " prefieren") + " hablarlo con ustedes", Testigo: quien,
+             Respuesta: T("Prefiere", "Prefieren") + " hablarlo con ustedes", Fecha: hoy() });
+    store.set(clave, { r: "hablar" });
+    show("p-hablar");
+  };
+
+  /* ¿Ya había respondido desde este celular? */
+  const previa = store.get(clave);
+  if (previa && previa.r === "si" && previa.sig) pantallaGracias(previa.sig, previa.ok);
+  else if (previa && previa.r === "hablar") show("p-hablar");
+  else show("p-sobre");
+}
+</script>
+</body>
+</html>
