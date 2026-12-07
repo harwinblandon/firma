@@ -74,6 +74,7 @@ body:not(.leyendo) .pie *{pointer-events:none}
 .cuerpo p + p{margin-top:.9em}
 .grande + p{margin-top:1.2em!important}
 .mensaje p{font-style:italic;font-size:19px}
+.remate{font:italic 500 21px/1.35 var(--display);font-variation-settings:"opsz" 24;text-wrap:balance}
 .firmados{font:italic 500 21px/1.2 var(--display);font-variation-settings:"opsz" 24;margin-top:1.6em!important}
 
 /* Botones */
@@ -114,7 +115,7 @@ body:not(.leyendo) .pie *{pointer-events:none}
 .lugar span{display:block;font:italic 400 16px/1.4 var(--serif);color:var(--suave);margin-top:4px}
 
 /* ---------- Gracias ---------- */
-.gracias h1{font:italic 500 clamp(30px,8.6vw,36px)/1.15 var(--display);font-variation-settings:"opsz" 48;margin-bottom:.55em;text-wrap:balance}
+.gracias h1{font:italic 500 clamp(26px,7.4vw,31px)/1.2 var(--display);font-variation-settings:"opsz" 48;margin-bottom:.55em;text-wrap:balance}
 .palabras{margin-top:30px;padding-top:22px;border-top:1px solid var(--linea)}
 .palabras label{display:block;font-style:italic;color:var(--suave);font-size:17px}
 .palabras textarea{width:100%;min-height:130px;margin-top:12px;resize:vertical;
@@ -161,8 +162,7 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <section class="page toca" id="p1">
   <div class="cuerpo">
     <p class="fecha">16 de enero de 2027</p>
-    <h2 class="grande">Ese día nos casamos, y delante de Dios sellaremos nuestro pacto de amor.</h2>
-    <p>Un pacto que no es solo de dos: Él estará en el centro, sosteniéndonos con su amor.</p>
+    <h2 class="grande">Celebraremos nuestro matrimonio ante Dios.</h2>
     <div class="lugar">
       <b>Iglesia de Dios Ministerial de Jesucristo Internacional</b>
       <span>Sede Norte · Armenia, Quindío</span>
@@ -173,10 +173,9 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <!-- II · El ejemplo -->
 <section class="page toca" id="p2">
   <div class="cuerpo">
-    <h2 class="grande">Comienza para nosotros un camino nuevo.</h2>
-    <p>Y queremos recorrerlo mirando a quienes ya lo han andado con fidelidad.</p>
-    <p>Ustedes nos han enseñado que el amor se construye cada día: con constancia, con paciencia y sirviendo a Dios juntos.</p>
-    <p>Ese es el hogar que soñamos levantar.</p>
+    <h2 class="grande">Ese día comienza un nuevo camino para nosotros.</h2>
+    <p>Y queremos pedirles a ustedes, una pareja que nos ha enseñado que ese camino se transita con paciencia, construyendo un hogar en amor y con el propósito de servir a Dios,</p>
+    <p class="remate">que sean nuestros testigos en nuestro pacto ante Él.</p>
   </div>
 </section>
 
@@ -188,11 +187,10 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <!-- IV · La pregunta -->
 <section class="page" id="p4">
   <div class="cuerpo">
-    <p>Deseamos de todo corazón que ese día estén a nuestro lado. Por eso queremos pedirles:</p>
-    <h2 class="grande" style="margin-top:.7em">¿Quieren ser testigos de nuestro pacto?</h2>
+    <h2 class="grande">¿Quieren ser nuestros testigos?</h2>
     <p class="firmados">Harwin &amp; Estefania</p>
     <div class="acciones">
-      <button class="btn" id="si">Sí, con mucha alegría</button>
+      <button class="btn" id="si">¡Sí, queremos!</button>
       <button class="link" id="hablar">Preferimos hablarlo con ustedes</button>
     </div>
   </div>
@@ -201,9 +199,9 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <!-- Gracias -->
 <section class="page" id="p-gracias">
   <div class="cuerpo gracias">
-    <h1 id="gTitulo">Gracias.</h1>
-    <p>Nos llena el corazón saber que estarán ahí, como testigos de lo que Dios está haciendo en nuestras vidas.</p>
-    <p>Muy pronto les contaremos todos los detalles. Por ahora, guarden la fecha.</p>
+    <h1>Nos alegra de todo corazón compartir este momento con ustedes.</h1>
+    <p>Estaremos en contacto para informarles los detalles y la fecha del ensayo.</p>
+    <p class="firmados">¡Muchas gracias!</p>
     <div class="cal">
       <a id="gcal" target="_blank" rel="noopener">Guardar en Google Calendar</a>
       <a id="ics" href="#">Guardar en el calendario del celular</a>
@@ -350,7 +348,6 @@ if (qs.has("generar")) {
   const clave = "testigos-he-" + (qs.get("i") || "x").slice(-24);
 
   $("nombres").textContent = nombre || "ustedes";
-  $("gTitulo").textContent = nombre ? "Gracias, " + nombre + "." : "Gracias.";
   if (D.m) $("mensaje").innerHTML = D.m.split(/\n\s*\n/).map(p => "<p>" + esc(nb(p.trim())).replace(/\n/g, "<br>") + "</p>").join("");
   document.querySelectorAll(".cuerpo > p:not(.firmados)").forEach(p => { if (!p.children.length) p.textContent = nb(p.textContent); });
 
@@ -419,13 +416,13 @@ if (qs.has("generar")) {
     const req = enviar({
       subject: "🤍 " + quien + " aceptaron ser testigos de su pacto",
       Testigos: quien,
-      Respuesta: "Sí, con mucha alegría",
+      Respuesta: "¡Sí, queremos!",
       Fecha: hoy()
     });
     const r = await Promise.race([req, new Promise(ok => setTimeout(() => ok("lento"), 2500))]);
     const estado = { r: "si", ok: r !== false };
     store.set(clave, estado);
-    btn.disabled = false; btn.textContent = "Sí, con mucha alegría";
+    btn.disabled = false; btn.textContent = "¡Sí, queremos!";
     gracias(estado);
   };
 
