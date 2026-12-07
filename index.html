@@ -73,9 +73,6 @@ body:not(.leyendo) .pie *{pointer-events:none}
 .grande{font:italic 500 clamp(27px,7.6vw,32px)/1.22 var(--display);font-variation-settings:"opsz" 40;text-wrap:balance}
 .cuerpo p + p{margin-top:.9em}
 .grande + p{margin-top:1.2em!important}
-.cita{margin-top:34px;padding-top:18px;border-top:1px solid var(--linea)}
-.cita p{font-style:italic}
-.cita small{display:block;font:500 12px/1 var(--ui);letter-spacing:.04em;color:var(--suave);margin-top:8px}
 .mensaje p{font-style:italic;font-size:19px}
 .firmados{font:italic 500 21px/1.2 var(--display);font-variation-settings:"opsz" 24;margin-top:1.6em!important}
 
@@ -159,12 +156,8 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <section class="page toca" id="p1">
   <div class="cuerpo">
     <p class="fecha">16 de enero de 2027</p>
-    <h2 class="grande">Delante de Dios y en su iglesia, sellaremos nuestro pacto de amor.</h2>
+    <h2 class="grande">Delante de Dios sellaremos nuestro pacto de amor.</h2>
     <p>Un pacto que no es solo de dos: Él estará en el centro, sosteniéndonos con su amor.</p>
-    <div class="cita">
-      <p>«Cordón de tres dobleces no se rompe pronto.»</p>
-      <small>Eclesiastés 4:12</small>
-    </div>
   </div>
 </section>
 
@@ -350,7 +343,7 @@ if (qs.has("generar")) {
   $("nombres").textContent = nombre || "ustedes";
   $("gTitulo").textContent = nombre ? "Gracias, " + nombre + "." : "Gracias.";
   if (D.m) $("mensaje").innerHTML = D.m.split(/\n\s*\n/).map(p => "<p>" + esc(nb(p.trim())).replace(/\n/g, "<br>") + "</p>").join("");
-  document.querySelectorAll(".cuerpo > p:not(.firmados), .cita p").forEach(p => { if (!p.children.length) p.textContent = nb(p.textContent); });
+  document.querySelectorAll(".cuerpo > p:not(.firmados)").forEach(p => { if (!p.children.length) p.textContent = nb(p.textContent); });
 
   /* Orden de las páginas de lectura */
   const lectura = ["p1", "p2"].concat(D.m ? ["p3"] : [], ["p4"]);
