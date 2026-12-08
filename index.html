@@ -123,12 +123,6 @@ body:not(.leyendo) .pie *{pointer-events:none}
 
 /* ---------- Gracias ---------- */
 .gracias h1{font:italic 500 clamp(26px,7.4vw,31px)/1.2 var(--display);font-variation-settings:"opsz" 48;margin-bottom:.55em;text-wrap:balance}
-.palabras{margin-top:30px;padding-top:22px;border-top:1px solid var(--linea)}
-.palabras label{display:block;font-style:italic;color:var(--suave);font-size:17px}
-.palabras textarea{width:100%;min-height:130px;margin-top:12px;resize:vertical;
-  font:400 17px/1.55 var(--serif);color:var(--tinta);background:rgba(255,255,255,.55);
-  border:1px solid var(--linea);border-radius:3px;padding:12px 14px}
-.palabras .acciones{margin-top:14px}
 .cal{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:26px}
 .cal a{font:500 14px/1.4 var(--ui);color:var(--tinta);text-underline-offset:4px;text-decoration-color:var(--linea)}
 .logo{width:min(200px,58%);margin:38px 0 0}
@@ -213,12 +207,6 @@ body:not(.leyendo) .pie *{pointer-events:none}
       <a id="gcal" target="_blank" rel="noopener">Guardar en Google Calendar</a>
       <a id="ics" href="#">Guardar en el calendario del celular</a>
     </div>
-    <div class="palabras" id="palabras">
-      <label for="texto">Si quieren, déjennos unas palabras: un consejo, una bendición, lo que les nazca. Las guardaremos con cariño.</label>
-      <textarea id="texto"></textarea>
-      <div class="acciones"><button class="btn claro" id="enviarPalabras" disabled>Enviar nuestras palabras</button></div>
-    </div>
-    <p id="palabrasOk" hidden style="margin-top:28px;font-style:italic">Recibimos sus palabras. Gracias por bendecirnos así.</p>
     <p class="status" id="gStatus" hidden></p>
     <div class="logo" id="logoFinal"></div>
     <button class="link volver" data-releer>Volver a leer</button>
@@ -409,7 +397,6 @@ if (qs.has("generar")) {
   /* Respuestas */
   function gracias(estado){
     ir("p-gracias");
-    if (estado.palabras) { $("palabras").hidden = true; $("palabrasOk").hidden = false; }
     if (estado.ok === false) {
       $("gStatus").textContent = "Su respuesta quedó aquí, pero no pudo llegarnos. Cuéntennos por WhatsApp que dijeron que sí ♡";
       $("gStatus").hidden = false;
@@ -438,21 +425,6 @@ if (qs.has("generar")) {
              Respuesta: "Prefieren hablarlo con ustedes", Fecha: hoy() });
     store.set(clave, { r: "hablar" });
     ir("p-hablar");
-  };
-
-  /* Palabras opcionales: consejo o bendición */
-  $("texto").oninput = () => { $("enviarPalabras").disabled = !$("texto").value.trim(); };
-  $("enviarPalabras").onclick = async () => {
-    const t = $("texto").value.trim();
-    if (!t) return;
-    const btn = $("enviarPalabras");
-    btn.disabled = true; btn.textContent = "Enviando…";
-    const r = await Promise.race([enviar({ subject: "✉️ Palabras de " + quien, Testigos: quien, Palabras: t, Fecha: hoy() }),
-                                  new Promise(ok => setTimeout(() => ok("lento"), 2500))]);
-    if (r === false) { btn.disabled = false; btn.textContent = "Intentar de nuevo"; return; }
-    const estado = Object.assign(store.get(clave) || { r: "si" }, { palabras: true });
-    store.set(clave, estado);
-    $("palabras").hidden = true; $("palabrasOk").hidden = false;
   };
 
   /* ¿Ya habían respondido desde este celular? */
