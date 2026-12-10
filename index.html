@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
-   Testigos de nuestro pacto · boda por la iglesia · 16.01.2027
+   Testigos · boda por la iglesia · 16.01.2027
    Páginas que se pasan tocando, como un pequeño libro.
    ========================================================= */
 :root{
@@ -169,7 +169,7 @@ body:not(.leyendo) .pie *{pointer-events:none}
   </div>
 </section>
 
-<!-- I · El pacto -->
+<!-- I · La boda -->
 <section class="page toca" id="p1">
   <div class="cuerpo">
     <p class="fecha">16 de enero de 2027</p>
@@ -186,7 +186,7 @@ body:not(.leyendo) .pie *{pointer-events:none}
   <div class="cuerpo">
     <h2 class="grande">Ese día comienza un nuevo camino para nosotros.</h2>
     <p>Y queremos pedirles a ustedes, una pareja que nos ha enseñado que ese camino se transita con paciencia, construyendo un hogar en amor y con el propósito de servir a Dios,</p>
-    <p class="remate">que sean nuestros testigos en nuestro pacto ante Él.</p>
+    <p class="remate">que sean nuestros testigos en este momento tan importante para nosotros.</p>
   </div>
 </section>
 
@@ -314,7 +314,7 @@ if (!still) requestAnimationFrame(shine);
 function enviar(campos){
   const fd = new FormData();
   fd.append("access_key", CONFIG.web3formsKey);
-  fd.append("from_name", "Testigos de nuestro pacto");
+  fd.append("from_name", "Testigos de nuestra boda");
   Object.entries(campos).forEach(([k, v]) => fd.append(k, String(v)));
   return fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
     .then(r => r.json().then(j => j.success === true).catch(() => r.ok))
@@ -389,7 +389,7 @@ if (qs.has("generar")) {
 
   /* Calendario: día completo, 16 de enero de 2027 */
   const evento = "Matrimonio de " + CONFIG.novios + " · somos sus testigos";
-  const detalle = "Delante de Dios sellaremos nuestro pacto de amor. Los detalles llegarán pronto.";
+  const detalle = "Celebraremos nuestro matrimonio ante Dios. Los detalles llegarán pronto.";
   const lugar = "Iglesia de Dios Ministerial de Jesucristo Internacional, Sede Norte, Armenia, Quindío";
   $("gcal").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(evento) +
     "&dates=20270116/20270117&details=" + encodeURIComponent(detalle) + "&location=" + encodeURIComponent(lugar);
@@ -418,7 +418,7 @@ if (qs.has("generar")) {
     if (btn.disabled) return;
     btn.disabled = true; btn.textContent = "Un momento…";
     const req = enviar({
-      subject: "🤍 " + quien + " aceptaron ser testigos de su pacto",
+      subject: "🤍 " + quien + " aceptaron ser testigos de su boda",
       Testigos: quien,
       Respuesta: "¡Sí, queremos!",
       Fecha: hoy()
