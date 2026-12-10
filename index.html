@@ -434,7 +434,8 @@ if (qs.has("generar")) {
     ir("p-hablar");
   };
 
-  /* ¿Ya habían respondido desde este celular? */
+  /* ¿Ya habían respondido desde este celular? (&reiniciar borra la respuesta guardada) */
+  if (qs.has("reiniciar")) { try { localStorage.removeItem(clave); } catch(_) {} }
   const previa = store.get(clave);
   if (previa && previa.r === "si") gracias(previa);
   else if (previa && previa.r === "hablar") ir("p-hablar");
