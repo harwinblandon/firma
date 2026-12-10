@@ -269,7 +269,10 @@ body:not(.leyendo) .pie *{pointer-events:none}
    ========================================================= */
 const CONFIG = {
   novios: "Harwin & Estefania",
-  web3formsKey: "df182ac7-4ce0-4682-93ce-2ff237538bc6",
+  web3formsKeys: [
+    "df182ac7-4ce0-4682-93ce-2ff237538bc6",   // Harwin
+    "874a77f0-5498-45e3-bd12-fbbd0d2dd413"    // segundo correo
+  ],
   monograma: "logo/monograma-negro.svg",
   logo: "logo/logo-negro.svg"
 };
@@ -312,13 +315,18 @@ if (!still) requestAnimationFrame(shine);
 
 /* ---------- Envío (Web3Forms) ---------- */
 function enviar(campos){
-  const fd = new FormData();
-  fd.append("access_key", CONFIG.web3formsKey);
-  fd.append("from_name", "Testigos de nuestra boda");
-  Object.entries(campos).forEach(([k, v]) => fd.append(k, String(v)));
-  return fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
-    .then(r => r.json().then(j => j.success === true).catch(() => r.ok))
-    .catch(() => null);   // null = no sabemos (p. ej. red); el correo pudo haber salido
+  // Un envío por cada clave: así el aviso llega a cada correo.
+  const uno = key => {
+    const fd = new FormData();
+    fd.append("access_key", key);
+    fd.append("from_name", "Testigos de nuestra boda");
+    Object.entries(campos).forEach(([k, v]) => fd.append(k, String(v)));
+    return fetch("https://api.web3forms.com/submit", { method: "POST", body: fd, headers: { Accept: "application/json" } })
+      .then(r => r.json().then(j => j.success === true).catch(() => r.ok))
+      .catch(() => null);   // null = no sabemos (p. ej. red); el correo pudo haber salido
+  };
+  return Promise.all(CONFIG.web3formsKeys.map(uno))
+    .then(rs => rs.includes(true) ? true : rs.includes(null) ? null : false);
 }
 const hoy = () => new Date().toLocaleString("es-CO", { dateStyle: "long", timeStyle: "short" });
 
