@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fdfcf9">
 <link rel="icon" href="logo/monograma-negro.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="foto.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -110,8 +111,13 @@ body:not(.leyendo) .pie *{pointer-events:none}
 :root{--metal:linear-gradient(115deg,#141312 0%,#141312 42%,#36322e 46%,#857e75 49%,#d6cfc4 50%,#857e75 51%,#36322e 54%,#141312 58%,#141312 100%)}
 
 /* ---------- Portada ---------- */
-.portada .foil{width:104px}
-.portada .raya{width:44px;height:1px;background:var(--tinta);margin:34px 0 26px}
+#p0{padding-top:calc(34px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.foto{position:relative;margin:0 0 26px;border-radius:2px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(150,128,96,.18), 0 20px 44px -24px rgba(60,45,25,.5)}
+.foto img:first-child{display:block;width:100%;height:min(52svh,125vw);object-fit:cover;object-position:50% 6%}
+.foto::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;pointer-events:none;
+  background:linear-gradient(to top, rgba(20,24,18,.55), rgba(20,24,18,0))}
+.foto .mono{position:absolute;left:18px;bottom:16px;width:62px;z-index:1;filter:drop-shadow(0 1px 6px rgba(0,0,0,.3))}
 .portada small{display:block;font:italic 400 16px/1 var(--serif);color:var(--suave);margin-bottom:8px}
 .portada h1{font:italic 500 clamp(30px,8.6vw,36px)/1.15 var(--display);font-variation-settings:"opsz" 48;text-wrap:balance}
 .portada p{margin-top:16px;color:var(--suave);font-style:italic}
@@ -150,8 +156,10 @@ body:not(.leyendo) .pie *{pointer-events:none}
 <!-- Portada -->
 <section class="page" id="p0">
   <div class="cuerpo portada">
-    <span id="monoPortada"></span>
-    <div class="raya"></div>
+    <figure class="foto">
+      <img src="foto.jpg" alt="Harwin y Estefania caminando juntos por un sendero" fetchpriority="high">
+      <img class="mono" src="logo/monograma-blanco.svg" alt="H&amp;E">
+    </figure>
     <small>Para</small>
     <h1 id="nombres">ustedes</h1>
     <p>Tenemos algo muy especial que pedirles.</p>
@@ -278,7 +286,6 @@ const store = {
 };
 
 /* ---------- Logos con brillo ---------- */
-$("monoPortada").innerHTML = foil(CONFIG.monograma, "H&E");
 $("monoCabeza").innerHTML = foil(CONFIG.monograma, "H&E");
 ["logoFinal", "logoHablar"].forEach(id => $(id).innerHTML = foil(CONFIG.logo, CONFIG.novios + " · 16.01.27"));
 
